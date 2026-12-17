@@ -1,13 +1,13 @@
 const map=L.map('map',{zoomControl:false,maxZoom:19}).setView([29.956,-90.076],13)
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{referrerPolicy:"origin",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19}).addTo(map)
 L.control.zoom({position:'bottomright'}).addTo(map)
-const layer=L.layerGroup().addTo(map),nav=document.querySelector('nav'),cats=['Sights','Arts','Drinks','Music','Events','Food'],color=['158373','8154af','c04979','336ac2','ce8313','d95032']
+const layer=L.layerGroup().addTo(map),nav=document.querySelector('nav'),cats=['Sights & stay','Arts','Drinks','Music','Events','Food'],color=['158373','8154af','c04979','336ac2','ce8313','d95032']
 const icon=c=>'<i style="background:#'+color[c]+'">'+['⚜','✎','<svg width=17 height=17 viewBox="0 0 20 20" fill=none stroke=white stroke-width=2><path d="M2 3h16l-8 9zM10 12v6m-5 0h10"/></svg>','♫','★','♨'][c]+'</i>'
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 let cat=-1
 const control=L.control();control.onAdd=()=>{const b=document.createElement('button');b.id='fit';b.textContent='⛶  Fit pins';L.DomEvent.disableClickPropagation(b);b.onclick=fit;return b};control.addTo(map)
 function fit(){const pts=layer.getLayers().map(m=>m.getLatLng());if(pts.length)map.fitBounds(pts,{padding:[40,40],maxZoom:16})}
-fetch('places.json').then(r=>r.json()).then(data=>{
+fetch('places.json?v=stay1').then(r=>r.json()).then(data=>{
 function draw(reset=true){
 layer.clearLayers();map.closePopup();list.replaceChildren()
 Array.from(nav.children).forEach((b,i)=>b.classList.toggle('active',i===cat+1))

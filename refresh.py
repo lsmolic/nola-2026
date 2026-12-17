@@ -12,7 +12,9 @@ except Exception:
     raise SystemExit("Could not read the document. Check sharing and DOC_ID.") from None
 section = body.partition('General “Must See” NOLA')[2]
 catalog = json.loads(Path("catalog.json").read_text())
-places = []
+# Lodging is outside the destination section. Keep its reviewed record on every build.
+hotel = catalog["Comfort Inn & Suites At Copeland Tower"]
+places = [hotel]
 unknown = 0
 for line in section.splitlines():
     if not line.startswith("* "):
@@ -24,7 +26,7 @@ for line in section.splitlines():
         unknown += 1
     elif catalog[title] not in places:
         places.append(catalog[title])
-if unknown or not places:
+if unknown or len(places) == 1:
     raise SystemExit(f"Review document format and {unknown} unmatched entries before publishing.")
 Path("docs/places.json").write_text(json.dumps(places, ensure_ascii=False, indent=2))
 print(f"Prepared {len(places)} destinations")
