@@ -7,25 +7,47 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&q
 let cat=-1
 const control=L.control();control.onAdd=()=>{const b=document.createElement('button');b.id='fit';b.textContent='⛶  Fit pins';L.DomEvent.disableClickPropagation(b);b.onclick=fit;return b};control.addTo(map)
 function fit(){const pts=layer.getLayers().map(m=>m.getLatLng());if(pts.length)map.fitBounds(pts,{padding:[40,40],maxZoom:16})}
-fetch('places.json?v=guide3').then(r=>r.json()).then(data=>{
+const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
+const localDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'})
+function hoursHTML(h,compact=false,now=new Date()){
+  const parts=Object.fromEntries(localDate.formatToParts(now).map(x=>[x.type,x.value]))
+  const start=Date.UTC(+parts.year,+parts.month-1,+parts.day)
+  function day(offset){
+    const date=new Date(start+offset*86400000)
+    const m=date.getUTCMonth()+1, d=date.getUTCDate(), w=date.getUTCDay()
+    let hours=h.days?.[w] || h.fallback || 'Hours unavailable'
+    if(h.summer && m>=4 && m<=9) hours=h.summer
+    if(h.noma && m===12 && [24,31].includes(d)) hours='10 am–3 pm'
+    if(h.noma && ((m===12 && d===25)||(m===1 && d===1))) hours='Closed'
+    return '<div class="day"><span>'+(offset?weekdays[w]:'Today')+'</span><span>'+esc(hours)+'</span></div>'
+  }
+  const label=h.label?'<div class="hours-label">'+esc(h.label)+'</div>':''
+  const today=day(0)
+  if(!h.days) return '<div class="hours muted">'+today+'</div>'
+  if(compact) return '<div class="hours">'+today+label+'</div>'
+  const source=h.source?'<a target="_blank" rel="noopener" href="'+esc(h.source)+'">Venue hours ↗</a>':''
+  return '<div class="hours">'+label+'<details><summary title="Show weekly hours">'+today+'</summary>'+
+    [1,2,3,4,5,6].map(day).join('')+'<div class="hours-label">New Orleans time · Holiday hours may vary.</div>'+source+'</details></div>'
+}
+fetch('places.json?v=hours1',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
 function draw(reset=true){
 layer.clearLayers();map.closePopup();list.replaceChildren()
 Array.from(nav.children).forEach((b,i)=>b.classList.toggle('active',i===cat+1))
 let n=0
-for(const [name,c,xy,a,d,link] of data){
+for(const [name,c,xy,a,d,link,h={},note=""] of data){
 if(cat!==-1&&cat!==c)continue
 n++
 const query=encodeURIComponent((a?(c===4||c===3||c===1?'':name+' ')+a:name+' New Orleans'))
-const info='<h2>'+esc(name)+'</h2>'+esc(a||'Venue pending')+'<p>'+esc(d)+'</p><a target="_blank" href="https://www.google.com/maps/search/?api=1&query='+query+'">Google Maps ↗</a>'+(link?.startsWith('https://')?' &nbsp; <a target="_blank" href="'+esc(link)+'">Source ↗</a>':'')+(xy?'<details><summary>Google map</summary><iframe loading=lazy src="https://maps.google.com/maps?q='+query+'&output=embed"></iframe></details>':'')
+const info=()=>'<h2>'+esc(name)+'</h2>'+esc(a||'Venue pending')+hoursHTML(h)+'<p>'+esc(d)+'</p>'+(note?'<blockquote>“'+esc(note)+ '”</blockquote>':'')+'<a target="_blank" href="https://www.google.com/maps/search/?api=1&query='+query+'">Google Maps ↗</a>'+(link?.startsWith('https://')?' &nbsp; <a target="_blank" href="'+esc(link)+'">Source ↗</a>':'')+(xy?'<details><summary>Google map</summary><iframe loading=lazy src="https://maps.google.com/maps?q='+query+'&output=embed"></iframe></details>':'')
 const row=document.createElement('div');list.append(row);row.className='row';row.tabIndex=0
-row.innerHTML=icon(c)+'<div><b>'+esc(name)+'</b><span>'+esc(a||'Venue pending')+'</span></div>'
+row.innerHTML=icon(c)+'<div><b>'+esc(name)+'</b><span>'+esc(a||'Venue pending')+'</span>'+hoursHTML(h,true)+'</div>'
 const select=()=>{document.querySelector('.chosen')?.classList.remove('chosen');row.classList.add('chosen')}
 if(xy){
 const same=data.filter(x=>String(x[2])===String(xy))
-const m=L.marker(xy,{title:name,icon:L.divIcon({className:'pin',html:icon(c),iconSize:[36,36],iconAnchor:[18+(same.length>1?(name===same[0][0]?18:-18):0),18],popupAnchor:[0,-17]})}).addTo(layer).bindPopup(info)
-m.on('popupopen',e=>{select();row.scrollIntoView({block:'nearest'});e.popup.getElement().querySelector("details").ontoggle=()=>map.panInside(m.getLatLng(),{paddingTopLeft:[20,Math.min(450,map.getSize().y-30)]})})
+const m=L.marker(xy,{title:name,icon:L.divIcon({className:'pin',html:icon(c),iconSize:[36,36],iconAnchor:[18+(same.length>1?(name===same[0][0]?18:-18):0),18],popupAnchor:[0,-17]})}).addTo(layer).bindPopup(info,{autoPanPaddingTopLeft:[8,64]})
+m.on('popupopen',e=>{select();row.scrollIntoView({block:'nearest'});e.popup.getElement().querySelectorAll("details").forEach(el=>el.ontoggle=()=>{e.popup._updatePosition();e.popup._adjustPan()})})
 row.onclick=()=>{map.setView(xy,16,{animate:false});m.openPopup()}
-}else row.onclick=()=>{select();row.querySelector('div').innerHTML=info}
+}else row.onclick=e=>{if(!e.target.closest('details,a,summary')){select();row.querySelector('div').innerHTML=info()}}
 row.onkeydown=e=>{if(e.key==='Enter'&&e.target===row)row.click()}
 }
 count.textContent=n?n+' places · '+layer.getLayers().length+' pins':'No matches'
@@ -34,6 +56,16 @@ if(reset)fit()
 }
 ;['All places',...cats].forEach((s,i)=>{const b=document.createElement('button');nav.append(b);b.innerHTML=(i?icon(i-1):'')+s;b.onclick=()=>{cat=i-1;draw()}})
 draw(false)
+let displayedDay = localDate.format(new Date())
+function updateDay() {
+  const current = localDate.format(new Date())
+  if (current !== displayedDay) {
+    displayedDay = current
+    draw(false)
+  }
+}
+document.addEventListener('visibilitychange', updateDay)
+setInterval(updateDay, 60000)
 })
 
 // Keep the device marker independent of destination filters.

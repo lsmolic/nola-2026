@@ -14,18 +14,32 @@ section = body.partition('General “Must See” NOLA')[2]
 catalog = json.loads(Path("catalog.json").read_text())
 # Lodging is outside the destination section. Keep its reviewed record on every build.
 hotel = catalog["Comfort Inn & Suites At Copeland Tower"]
-places = [hotel]
+places = [hotel + [""]]
 unknown = 0
 for line in section.splitlines():
     if not line.startswith("* "):
         continue
-    title = re.split(r" —| ー| - | \(", line[2:].strip())[0].strip()
-    if title in ("", "Christmas / NYE Stuff"):
+    item = line[2:].replace("\u2060","").strip()
+    if item in ("", "Christmas / NYE Stuff", "MUSIC NOLA"):
         continue
-    if title not in catalog:
+    title = next((key for key in sorted(catalog, key=len, reverse=True)
+                  if item == key.strip("\u2060") or item.startswith(key.strip("\u2060") + " ")), None)
+    if not title:
         unknown += 1
-    elif catalog[title] not in places:
-        places.append(catalog[title])
+        continue
+    record = catalog[title]
+    tail = item[len(title.strip("\u2060")):].strip()
+    # Descriptive event listings and hours already appear in the reviewed fields.
+    pieces = re.split(r"\s+[-–—ー|]\s+", tail.lstrip("-–—ー| "), maxsplit=1)
+    note = tail.lstrip("-–—ー| ")
+    if re.match(r"^(Dec\.|Jan\.|Throughout the week|Outdoor illuminated market|\d+\s*[ap]m|(?:Tues|Thurs)-)", note, re.I):
+        note = pieces[1] if len(pieces)>1 else ""
+    if note.startswith("(") and note.endswith(")"):
+        note = note[1:-1].strip()
+    if re.search(r"confirmation|reservation (?:id|number)|itinerary|https?://|@|\d{7,}", note, re.I):
+        raise SystemExit("Review potentially private text in destination notes.")
+    if not any(place[0] == record[0] for place in places):
+        places.append(record + [note])
 if unknown or len(places) == 1:
     raise SystemExit(f"Review document format and {unknown} unmatched entries before publishing.")
 Path("docs/places.json").write_text(json.dumps(places, ensure_ascii=False, indent=2))
