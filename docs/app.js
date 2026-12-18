@@ -7,7 +7,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&q
 let cat=-1
 const control=L.control();control.onAdd=()=>{const b=document.createElement('button');b.id='fit';b.textContent='⛶  Fit pins';L.DomEvent.disableClickPropagation(b);b.onclick=fit;return b};control.addTo(map)
 function fit(){const pts=layer.getLayers().map(m=>m.getLatLng());if(pts.length)map.fitBounds(pts,{padding:[40,40],maxZoom:16})}
-fetch('places.json?v=stay1').then(r=>r.json()).then(data=>{
+fetch('places.json?v=guide3').then(r=>r.json()).then(data=>{
 function draw(reset=true){
 layer.clearLayers();map.closePopup();list.replaceChildren()
 Array.from(nav.children).forEach((b,i)=>b.classList.toggle('active',i===cat+1))
