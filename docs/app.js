@@ -91,7 +91,8 @@ locate.onAdd = () => {
       L.marker(point,{title:'Your location',zIndexOffset:1500,icon:L.divIcon({className:'device-dot',iconSize:[20,20]})})
         .bindTooltip('Your location at '+new Date().toLocaleTimeString()).addTo(position)
       if (!automatic || map.getCenter().distanceTo(point) < 30000) map.setView(point,16,{animate:false})
-      message('Located within '+Math.round(coords.accuracy*3.281)+' ft')
+      clearTimeout(timer)
+      status.textContent = ''
     },error => {
       if (request === id) failed(error)
     },{enableHighAccuracy:true,timeout:15000,maximumAge:0})
