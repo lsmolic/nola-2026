@@ -3,20 +3,32 @@
     "Comfort Inn & Suites At Copeland Tower",
     0,
     [
-      30.0011,
-      -90.1557
+      30.000065,
+      -90.158468
     ],
     "2601 Severn Ave, Metairie, LA",
     "Hotel in Metairie near Lakeside Shopping Center, west of New Orleans.",
     "",
-    {}
+    {
+      "days": [
+        "24 hours",
+        "24 hours",
+        "24 hours",
+        "24 hours",
+        "24 hours",
+        "24 hours",
+        "24 hours"
+      ],
+      "source": "https://www.openstreetmap.org/way/1441677074",
+      "label": "OpenStreetMap · confirm with venue"
+    }
   ],
   "The Fly": [
     "The Fly",
     0,
     [
-      29.919,
-      -90.1321
+      29.920571,
+      -90.134716
     ],
     "Audubon Riverview Park, West Dr, New Orleans, LA",
     "A grassy stretch of the Mississippi riverfront behind Audubon Zoo, with views of passing barges.",
@@ -369,8 +381,8 @@
     "The AllWays Lounge & Cabaret",
     2,
     [
-      29.969,
-      -90.0552
+      29.968521,
+      -90.055658
     ],
     "2240 St Claude Ave, New Orleans, LA",
     "Cabaret, drag and variety shows in the Marigny.",
@@ -381,8 +393,8 @@
     "B J's Lounge",
     2,
     [
-      29.963,
-      -90.038
+      29.962823,
+      -90.033093
     ],
     "4301 Burgundy St, New Orleans, LA",
     "Bywater neighborhood bar with live music.",
@@ -393,8 +405,8 @@
     "Anna’s",
     2,
     [
-      29.964,
-      -90.0553
+      29.964952,
+      -90.051253
     ],
     "2601 Royal St, New Orleans, LA",
     "A neighborhood spot for cocktails and pool.",
@@ -428,8 +440,8 @@
     "Golden Lantern",
     2,
     [
-      29.9631,
-      -90.0607
+      29.962737,
+      -90.060601
     ],
     "1239 Royal St, New Orleans, LA",
     "A French Quarter LGBTQ+ bar known for drag shows.",
@@ -440,20 +452,32 @@
     "Lafitte's Blacksmith Shop Bar",
     2,
     [
-      29.9604,
-      -90.0648
+      29.961051,
+      -90.063575
     ],
     "941 Bourbon St, New Orleans, LA",
     "A candlelit Bourbon Street bar in a historic Creole building.",
     "",
-    {}
+    {
+      "days": [
+        "10 am–2 am",
+        "10 am–2 am",
+        "10 am–2 am",
+        "10 am–2 am",
+        "10 am–2 am",
+        "10 am–2 am",
+        "10 am–2 am"
+      ],
+      "source": "https://www.openstreetmap.org/node/3362581429",
+      "label": "OpenStreetMap · confirm with venue"
+    }
   ],
   "The Carousel Bar & Lounge": [
     "The Carousel Bar & Lounge",
     2,
     [
-      29.9544,
-      -90.0691
+      29.954256,
+      -90.067964
     ],
     "214 Royal St, New Orleans, LA",
     "The revolving bar inside Hotel Monteleone.",
@@ -487,13 +511,25 @@
     "Parleaux Beer Lab",
     2,
     [
-      29.961,
-      -90.0395
+      29.960795,
+      -90.033887
     ],
     "634 Lesseps St, New Orleans, LA",
     "Small-batch beer and a leafy Bywater beer garden.",
     "",
-    {}
+    {
+      "days": [
+        "Noon–8 pm",
+        "Noon–9 pm",
+        "Noon–9 pm",
+        "Noon–9 pm",
+        "Noon–9 pm",
+        "Noon–10 pm",
+        "Noon–10 pm"
+      ],
+      "source": "https://www.openstreetmap.org/way/374133055",
+      "label": "OpenStreetMap · confirm with venue"
+    }
   ],
   "Urban South Brewery": [
     "Urban South Brewery",
@@ -505,26 +541,50 @@
     "1645 Tchoupitoulas St, New Orleans, LA",
     "A spacious taproom with rotating local brews.",
     "",
-    {}
+    {
+      "days": [
+        "11 am–9 pm",
+        "11 am–9 pm",
+        "11 am–9 pm",
+        "11 am–9 pm",
+        "11 am–9 pm",
+        "11 am–10 pm",
+        "11 am–10 pm"
+      ],
+      "source": "https://urbansouth.com/taprooms/new-orleans",
+      "label": "Taproom"
+    }
   ],
   "Elizabeth's": [
     "Elizabeth's",
     5,
     [
-      29.9621,
-      -90.0474
+      29.961522,
+      -90.040922
     ],
     "601 Gallier St, New Orleans, LA",
     "Bywater brunch spot known for praline bacon.",
     "",
-    {}
+    {
+      "days": [
+        "8 am–2:30 pm",
+        "8 am–2:30 pm",
+        "8 am–2:30 pm",
+        "8 am–2:30 pm",
+        "8 am–2:30 pm",
+        "8 am–2:30 pm",
+        "8 am–2:30 pm"
+      ],
+      "source": "https://www.openstreetmap.org/node/4301397295",
+      "label": "OpenStreetMap · confirm with venue"
+    }
   ],
   "Flamingo A Go Go": [
     "Flamingo A Go Go",
     5,
     [
-      29.9447,
-      -90.0679
+      29.943966,
+      -90.069764
     ],
     "869 Magazine St, New Orleans, LA",
     "Brunch and cocktails on a Warehouse District patio.",
@@ -541,7 +601,19 @@
     "515 St Philip St, New Orleans, LA",
     "French Quarter lunch stop for oysters and pub food.",
     "",
-    {}
+    {
+      "days": [
+        "11 am–4 am",
+        "11 am–4 am",
+        "11 am–4 am",
+        "11 am–4 am",
+        "11 am–4 am",
+        "11 am–4 am",
+        "11 am–4 am"
+      ],
+      "source": "https://www.mrbnola.com",
+      "label": "Bar · Kitchen 11 am–11 pm"
+    }
   ],
   "Parkway Bakery & Tavern": [
     "Parkway Bakery & Tavern",
@@ -576,19 +648,43 @@
     "14207 Chef Menteur Hwy, New Orleans, LA",
     "Vietnamese bakery in New Orleans East for bánh mì and pastries.",
     "",
-    {}
+    {
+      "days": [
+        "8 am–5 pm",
+        "8 am–5 pm",
+        "Closed",
+        "8 am–5 pm",
+        "8 am–5 pm",
+        "8 am–5 pm",
+        "8 am–5 pm"
+      ],
+      "source": "https://www.dpbakery.com/visit-us/",
+      "label": "Bakery"
+    }
   ],
   "Jacques-Imo's": [
     "Jacques-Imo's",
     5,
     [
-      29.9479,
-      -90.1301
+      29.94917,
+      -90.13214
     ],
     "8324 Oak St, New Orleans, LA",
     "A splurge for Creole cooking and drinks on Oak Street. Come hungry for the generous portions.",
     "",
-    {}
+    {
+      "days": [
+        "Closed",
+        "5–10 pm",
+        "5–10 pm",
+        "5–10 pm",
+        "5–10 pm",
+        "5–10:30 pm",
+        "5–10:30 pm"
+      ],
+      "source": "https://www.openstreetmap.org/way/327271014",
+      "label": "OpenStreetMap · confirm with venue"
+    }
   ],
   "The Delachaise Wine Bar": [
     "The Delachaise Wine Bar",
@@ -615,7 +711,7 @@
   ],
   "The Pontchartrain Hotel": [
     "The Pontchartrain Hotel",
-    5,
+    2,
     [
       29.9395,
       -90.0782
@@ -665,13 +761,25 @@
     "Compère Lapin",
     5,
     [
-      29.947400000000002,
-      -90.0678
+      29.947877,
+      -90.067278
     ],
     "535 Tchoupitoulas St, New Orleans, LA",
     "Caribbean-inspired dishes and cocktails at the Old No. 77 Hotel.",
     "",
-    {}
+    {
+      "days": [
+        "10:30 am–2 pm, 5:30–9 pm",
+        "5:30–9 pm",
+        "5:30–9 pm",
+        "5:30–9 pm",
+        "5:30–9 pm",
+        "5:30–10 pm",
+        "5:30–10 pm"
+      ],
+      "source": "https://www.openstreetmap.org/node/3354874752",
+      "label": "OpenStreetMap · confirm with venue"
+    }
   ],
   "Rosie’s On The Roof": [
     "Rosie’s On The Roof",
@@ -742,7 +850,19 @@
     "718 St Peter St, New Orleans, LA",
     "Dueling pianos and the signature Hurricane cocktail.",
     "",
-    {}
+    {
+      "days": [
+        "Noon–midnight",
+        "4 pm–midnight",
+        "Closed",
+        "Noon–midnight",
+        "Noon–midnight",
+        "Noon–2 am",
+        "Noon–2 am"
+      ],
+      "source": "https://patobriens.com",
+      "label": "Bar · Piano lounge hours differ"
+    }
   ],
   "Preservation Hall": [
     "Preservation Hall",
@@ -792,6 +912,94 @@
     "5 Victory Ave, New Orleans, LA",
     "Enter through the Oscar J. Tolmas Visitor Center in City Park for the gardens and conservatory.",
     "",
+    {
+      "days": [
+        "10 am–4:30 pm",
+        "Closed",
+        "10 am–4:30 pm",
+        "10 am–4:30 pm",
+        "10 am–4:30 pm",
+        "10 am–4:30 pm",
+        "10 am–4:30 pm"
+      ],
+      "source": "https://www.openstreetmap.org/way/591049489",
+      "label": "OpenStreetMap · confirm with venue"
+    }
+  ],
+  "Crescent Park": [
+    "Crescent Park",
+    0,
+    [
+      29.9606,
+      -90.0474
+    ],
+    "Piety St at Chartres St, New Orleans, LA",
+    "Cross the Piety Street pedestrian bridge for river views along the Bywater waterfront.",
+    "",
     {}
+  ],
+  "Freret St": [
+    "Freret St",
+    0,
+    [
+      29.9349,
+      -90.1073
+    ],
+    "Freret St at Napoleon Ave, New Orleans, LA",
+    "Start at Napoleon Avenue and walk toward the universities along the Freret Street commercial corridor.",
+    "",
+    {
+      "fallback": "Varies by shop"
+    }
+  ],
+  "Rook Cafe": [
+    "Rook Cafe",
+    5,
+    [
+      29.93503,
+      -90.10479
+    ],
+    "4516 Freret St, New Orleans, LA",
+    "Neighborhood coffee shop on Freret Street for a break between stops.",
+    "",
+    {}
+  ],
+  "Breads On Oak": [
+    "Breads On Oak",
+    5,
+    [
+      29.95104,
+      -90.13495
+    ],
+    "8640 Oak St, New Orleans, LA",
+    "Plant-based bakery and café serving artisan breads, pastries and breakfast on Oak Street.",
+    "",
+    {
+      "days": [
+        "7:30 am–3 pm",
+        "7:30 am–3 pm",
+        "7:30 am–3 pm",
+        "7:30 am–3 pm",
+        "7:30 am–3 pm",
+        "7:30 am–3 pm",
+        "7:30 am–3 pm"
+      ],
+      "source": "https://www.breadsonoak.com",
+      "label": "Oak Street"
+    }
+  ],
+  "Hot Tin": [
+    "Hot Tin",
+    2,
+    [
+      29.9395,
+      -90.0782
+    ],
+    "2031 St Charles Ave, New Orleans, LA",
+    "Rooftop cocktails at the Pontchartrain Hotel, with views of the downtown skyline. Ages 21 and up.",
+    "",
+    {
+      "shared": "The Pontchartrain Hotel"
+    }
   ]
 }

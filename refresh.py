@@ -12,6 +12,13 @@ except Exception:
     raise SystemExit("Could not read the document. Check sharing and DOC_ID.") from None
 section = body.partition('General “Must See” NOLA')[2]
 catalog = json.loads(Path("catalog.json").read_text())
+# Resolve only local data. A document refresh never queries any hours provider.
+for record in catalog.values():
+    schedule = record[6]
+    if "shared" in schedule:
+        record[6] = catalog[schedule["shared"]][6]
+    if "days" in record[6] and len(record[6]["days"]) != 7:
+        raise SystemExit("Check the saved weekly schedule for " + record[0])
 # Lodging is outside the destination section. Keep its reviewed record on every build.
 hotel = catalog["Comfort Inn & Suites At Copeland Tower"]
 places = [hotel + [""]]

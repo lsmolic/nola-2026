@@ -29,7 +29,7 @@ function hoursHTML(h,compact=false,now=new Date()){
   return '<div class="hours">'+label+'<details><summary title="Show weekly hours">'+today+'</summary>'+
     [1,2,3,4,5,6].map(day).join('')+'<div class="hours-label">New Orleans time · Holiday hours may vary.</div>'+source+'</details></div>'
 }
-fetch('places.json?v=hours1',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+fetch('places.json?v=hours2',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
 function draw(reset=true){
 layer.clearLayers();map.closePopup();list.replaceChildren()
 Array.from(nav.children).forEach((b,i)=>b.classList.toggle('active',i===cat+1))
