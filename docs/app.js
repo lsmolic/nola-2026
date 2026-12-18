@@ -54,7 +54,7 @@ locate.onAdd = () => {
     status.textContent = text
     timer = setTimeout(()=>status.textContent='',8000)
   }
-  button.onclick = () => {
+  function locateDevice(automatic = false) {
     map.closePopup()
     if (!navigator.geolocation) return message('Location is unavailable in this browser.')
     clearTimeout(timer)
@@ -67,13 +67,15 @@ locate.onAdd = () => {
       L.circle(point,{radius:coords.accuracy,color:'#1769e0',weight:1,fillOpacity:.11,interactive:false}).addTo(position)
       L.marker(point,{title:'Your location',zIndexOffset:1500,icon:L.divIcon({className:'device-dot',iconSize:[20,20]})})
         .bindTooltip('Your location at '+new Date().toLocaleTimeString()).addTo(position)
-      map.setView(point,16,{animate:false})
+      if (!automatic || map.getCenter().distanceTo(point) < 30000) map.setView(point,16,{animate:false})
       message('Located within '+Math.round(coords.accuracy*3.281)+' ft')
     },error=>{
       button.disabled = false
-      message(error.code===1?'Allow location in your browser settings, then tap again.':'Couldn’t locate you. Check GPS and tap again.')
+      message(error.code===1?'Tap the crosshair to retry. If blocked, allow Location in the browser’s site settings first.':'Couldn’t locate you. Check GPS and tap again.')
     },{enableHighAccuracy:true,timeout:15000,maximumAge:0})
   }
+  button.onclick = () => locateDevice()
+  locateDevice(true)
   return box
 }
 locate.addTo(map)
