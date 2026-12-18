@@ -455,6 +455,21 @@
     ""
   ],
   [
+    "The Roosevelt Hotel New Orleans",
+    0,
+    [
+      29.9541,
+      -90.0713
+    ],
+    "130 Roosevelt Way, New Orleans, LA 70112",
+    "Walk through the Waldorf Wonderland lobby during the holiday season to see the lights, glass ornaments and garlands. The historic Sazerac Bar is inside the hotel.",
+    "https://www.therooseveltneworleans.com/",
+    {
+      "fallback": "Check lobby display dates"
+    },
+    ""
+  ],
+  [
     "Rook Cafe",
     5,
     [

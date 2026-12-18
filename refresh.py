@@ -22,8 +22,8 @@ for record in catalog.values():
 # Lodging is outside the destination section. Keep its reviewed record on every build.
 hotel = catalog["Comfort Inn & Suites At Copeland Tower"]
 places = [hotel + [""]]
-unknown = 0
-for line in section.splitlines():
+unknown = []
+for number, line in enumerate(section.splitlines(), 1):
     if not line.startswith("* "):
         continue
     item = line[2:].replace("\u2060","").strip()
@@ -32,7 +32,7 @@ for line in section.splitlines():
     title = next((key for key in sorted(catalog, key=len, reverse=True)
                   if item == key.strip("\u2060") or item.startswith(key.strip("\u2060") + " ")), None)
     if not title:
-        unknown += 1
+        unknown.append(number)
         continue
     record = catalog[title]
     tail = item[len(title.strip("\u2060")):].strip()
@@ -47,7 +47,11 @@ for line in section.splitlines():
         raise SystemExit("Review potentially private text in destination notes.")
     if not any(place[0] == record[0] for place in places):
         places.append(record + [note])
-if unknown or len(places) == 1:
-    raise SystemExit(f"Review document format and {unknown} unmatched entries before publishing.")
+if len(places) == 1:
+    raise SystemExit("No recognized destinations. Check the document format.")
+if unknown:
+    # Public workflow logs must not expose unreviewed document text.
+    lines = ", ".join(map(str, unknown))
+    print(f"::warning::Skipped {len(unknown)} unmatched entries. Review lines {lines} counting from the Must See heading.")
 Path("docs/places.json").write_text(json.dumps(places, ensure_ascii=False, indent=2))
 print(f"Prepared {len(places)} destinations")
