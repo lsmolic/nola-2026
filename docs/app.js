@@ -48,20 +48,43 @@ locate.onAdd = () => {
   const status = L.DomUtil.create('div','location-status',box)
   status.setAttribute('role','status')
   const position = L.layerGroup().addTo(map)
-  let timer
+  let timer, request = 0
+  function offer(text, action = 'Use my location') {
+    clearTimeout(timer)
+    status.textContent = text
+    const actions = L.DomUtil.create('div','location-actions',status)
+    const accept = L.DomUtil.create('button','accept',actions)
+    accept.textContent = action
+    accept.onclick = () => locateDevice()
+    const skip = L.DomUtil.create('button','skip',actions)
+    skip.textContent = 'Dismiss'
+    skip.onclick = () => { status.textContent = ''; button.focus() }
+  }
+  const blocked = 'Location is blocked. In your browser’s site settings, set Location to Allow. Check that your device allows location for this browser, then retry.'
+  const prompt = 'Show your position on the map? Your browser may ask for permission.'
+  function failed(error) {
+    button.disabled = false
+    offer(error.code === 1 ? blocked : 'No location available. Check Location Services and try again.', 'Retry')
+  }
   function message(text) {
     clearTimeout(timer)
     status.textContent = text
     timer = setTimeout(()=>status.textContent='',8000)
   }
   function locateDevice(automatic = false) {
+    const id = ++request
     map.closePopup()
     if (!navigator.geolocation) return message('Location is unavailable in this browser.')
     clearTimeout(timer)
     status.textContent = 'Finding your location…'
     button.disabled = true
+    timer = setTimeout(() => {
+      button.disabled = false
+      offer('Check the location icon near the address bar. If no prompt appears, open this page directly in Safari or Chrome and check site permissions.', 'Retry')
+    }, 12000)
     position.clearLayers()
     navigator.geolocation.getCurrentPosition(({coords}) => {
+      if (request !== id) return
       button.disabled = false
       const point = [coords.latitude,coords.longitude]
       L.circle(point,{radius:coords.accuracy,color:'#1769e0',weight:1,fillOpacity:.11,interactive:false}).addTo(position)
@@ -69,13 +92,25 @@ locate.onAdd = () => {
         .bindTooltip('Your location at '+new Date().toLocaleTimeString()).addTo(position)
       if (!automatic || map.getCenter().distanceTo(point) < 30000) map.setView(point,16,{animate:false})
       message('Located within '+Math.round(coords.accuracy*3.281)+' ft')
-    },error=>{
-      button.disabled = false
-      message(error.code===1?'Tap the crosshair to retry. If blocked, allow Location in the browser’s site settings first.':'Couldn’t locate you. Check GPS and tap again.')
+    },error => {
+      if (request === id) failed(error)
     },{enableHighAccuracy:true,timeout:15000,maximumAge:0})
   }
   button.onclick = () => locateDevice()
-  locateDevice(true)
+  async function start() {
+    if (!navigator.geolocation) return message('Open the HTTPS map in Safari or Chrome to use location.')
+    let permission
+    try {
+      permission = await navigator.permissions.query({name:'geolocation'})
+    } catch {
+      // Some browsers support geolocation without permission queries.
+    }
+    if (request) return
+    if (permission?.state === 'granted') locateDevice(true)
+    else if (permission?.state === 'denied') offer(blocked, 'Retry')
+    else offer(prompt)
+  }
+  start()
   return box
 }
 locate.addTo(map)
