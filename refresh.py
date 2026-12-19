@@ -43,6 +43,8 @@ for number, line in enumerate(section.splitlines(), 1):
     if music and " @ " in item:
         venue = item.rsplit(" @ ", 1)[1].split(" (")[0].strip()
         item = aliases.get(venue, venue)
+    item = re.sub(r"^Snake (?:and|&) Jake['’]?s Christmas (?:Tree|Club) Lounge\b",
+                  "Snake and Jakes Christmas Club Lounge", item, flags=re.I)
     title = next((key for key in sorted(catalog, key=len, reverse=True)
                   if item == key.strip("\u2060") or item.startswith(key.strip("\u2060") + " ")), None)
     if not title:

@@ -354,16 +354,16 @@
       "fallback": "Check showtimes"
     }
   ],
-  "Snake and Jakes Christmas Tree Lounge": [
+  "Snake and Jakes Christmas Club Lounge": [
     "Snake & Jake’s Christmas Club Lounge",
     2,
     [
-      29.9492,
-      -90.1292
+      29.9441812,
+      -90.1260102
     ],
     "7612 Oak St, New Orleans, LA",
     "A late-night dive lit with Christmas lights year-round.",
-    "",
+    "https://snakeandjakes.com/",
     {
       "days": [
         "Opens 7 pm",
@@ -1237,5 +1237,17 @@
     {
       "fallback": "Check showtimes"
     }
+  ],
+  "Carrollton Station": [
+    "Carrollton Station",
+    2,
+    [
+      29.9493209,
+      -90.1291473
+    ],
+    "8140 Willow St, New Orleans, LA",
+    "Neighborhood bar and live music venue on Willow Street in Carrollton.",
+    "https://www.carrolltonstationnola.com/",
+    {}
   ]
 }
