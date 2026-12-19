@@ -29,7 +29,7 @@ function hoursHTML(h,compact=false,now=new Date()){
   return '<div class="hours">'+label+'<details><summary title="Show weekly hours">'+today+'</summary>'+
     [1,2,3,4,5,6].map(day).join('')+'<div class="hours-label">New Orleans time · Holiday hours may vary.</div>'+source+'</details></div>'
 }
-fetch('places.json?v=hours2',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+fetch('places.json?v=trail1',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
 function draw(reset=true){
 layer.clearLayers();map.closePopup();list.replaceChildren()
 Array.from(nav.children).forEach((b,i)=>b.classList.toggle('active',i===cat+1))
@@ -37,7 +37,7 @@ let n=0
 for(const [name,c,xy,a,d,link,h={},note=""] of data){
 if(cat!==-1&&cat!==c)continue
 n++
-const query=encodeURIComponent((a?(c===4||c===3||c===1?'':name+' ')+a:name+' New Orleans'))
+const query=encodeURIComponent(h.pinQuery && xy ? xy.join(',') : (a?(c===4||c===3||c===1?'':name+' ')+a:name+' New Orleans'))
 const info=()=>'<h2>'+esc(name)+'</h2>'+esc(a||'Venue pending')+hoursHTML(h)+'<p>'+esc(d)+'</p>'+(note?'<blockquote>“'+esc(note)+ '”</blockquote>':'')+'<a target="_blank" href="https://www.google.com/maps/search/?api=1&query='+query+'">Google Maps ↗</a>'+(link?.startsWith('https://')?' &nbsp; <a target="_blank" href="'+esc(link)+'">Source ↗</a>':'')+(xy?'<details><summary>Google map</summary><iframe loading=lazy src="https://maps.google.com/maps?q='+query+'&output=embed"></iframe></details>':'')
 const row=document.createElement('div');list.append(row);row.className='row';row.tabIndex=0
 row.innerHTML=icon(c)+'<div><b>'+esc(name)+'</b><span>'+esc(a||'Venue pending')+'</span>'+hoursHTML(h,true)+'</div>'

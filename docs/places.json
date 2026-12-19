@@ -336,6 +336,22 @@
     ""
   ],
   [
+    "Mississippi River Trail",
+    0,
+    [
+      29.924455,
+      -90.1338858
+    ],
+    "West Drive by Audubon Zoo, New Orleans, LA",
+    "Start at the Audubon Park end of the levee path beside West Drive. Walk or bike upriver toward Carrollton and the Riverbend.",
+    "https://www.openstreetmap.org/way/12705512",
+    {
+      "fallback": "Outdoor trail",
+      "pinQuery": true
+    },
+    ""
+  ],
+  [
     "Rebirth Brass Band at Tipitina’s",
     3,
     [
