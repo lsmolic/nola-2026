@@ -45,3 +45,25 @@ class RefreshTest(unittest.TestCase):
         ), patch("pathlib.Path.write_text") as write, self.assertRaises(SystemExit):
             runpy.run_path("refresh.py")
         write.assert_not_called()
+
+    def test_link_and_private_note_do_not_block_publish(self):
+        link = json.loads(Path("catalog.json").read_text())["Roosevelt Hotel"][5]
+        doc = f"""General “Must See” NOLA
+* Roosevelt Hotel ({link})
+* N7 - confirmation 123456789
+* City Park - https://example.com/private
+New Orleans Live Music
+* 9:00 PM – Band @ Snug Harbor ($35)
+* 10:00 PM – Band @ Snug Harbor"""
+        with patch.dict(os.environ, DOC_ID="fixture"), patch(
+            "urllib.request.urlopen", return_value=io.BytesIO(doc.encode())
+        ), patch("pathlib.Path.write_text") as write, patch("sys.stdout", new_callable=io.StringIO) as log:
+            runpy.run_path("refresh.py")
+        published = write.call_args.args[0]
+        rows = json.loads(published)
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(rows[1][5], link)
+        self.assertEqual(rows[-1][0], "Snug Harbor")
+        self.assertTrue(all(not r[7] for r in rows))
+        for private in ("123456789", "example.com", "$35"):
+            self.assertNotIn(private, published + log.getvalue())

@@ -17,3 +17,5 @@ The tracked catalog.json is the source of truth for weekly hours. Keep existing 
 The document refresh only requests the Doc. It does not use a Places key or query venue websites. A scheduled run compares the generated JSON with the live file and skips deployment if unchanged. Manual runs and pushes always deploy. Test with python3 -m unittest test_refresh.
 
 Selected coordinates and community schedules are from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [Geofabrik Louisiana](https://download.geofabrik.de/north-america/us/louisiana.html), under ODbL. Community hours may be outdated.
+
+Reviewed links in the catalog appear as Source links. The importer withholds unreviewed links or potentially sensitive notes and warns by line number without logging their text. Under New Orleans Live Music, a timed listing containing “ @ ” selects its reviewed venue once, without publishing the dated itinerary.

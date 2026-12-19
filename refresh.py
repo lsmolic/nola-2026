@@ -23,12 +23,26 @@ for record in catalog.values():
 hotel = catalog["Comfort Inn & Suites At Copeland Tower"]
 places = [hotel + [""]]
 unknown = []
+music = False
+aliases = {
+    "The Spotted Cat": "The Spotted Cat Music Club",
+    "Fritzel’s Jazz Pub": "Fritzel's European Jazz Pub",
+    "Howlin’ Wolf": "Comedy Beast at The Howlin’ Wolf",
+    "Tipitina’s": "Rebirth Brass Band at Tipitina’s",
+    "Blue Nile": "New Breed Brass Band at Blue Nile",
+}
 for number, line in enumerate(section.splitlines(), 1):
+    if line.strip() == "New Orleans Live Music":
+        music = True
+        continue
     if not line.startswith("* "):
         continue
     item = line[2:].replace("\u2060","").strip()
     if item in ("", "Christmas / NYE Stuff", "MUSIC NOLA"):
         continue
+    if music and " @ " in item:
+        venue = item.rsplit(" @ ", 1)[1].split(" (")[0].strip()
+        item = aliases.get(venue, venue)
     title = next((key for key in sorted(catalog, key=len, reverse=True)
                   if item == key.strip("\u2060") or item.startswith(key.strip("\u2060") + " ")), None)
     if not title:
@@ -43,8 +57,12 @@ for number, line in enumerate(section.splitlines(), 1):
         note = pieces[1] if len(pieces)>1 else ""
     if note.startswith("(") and note.endswith(")"):
         note = note[1:-1].strip()
+    # Only reviewed URLs from the catalog can become public source links.
+    if record[5] and note == record[5]:
+        note = ""
     if re.search(r"confirmation|reservation (?:id|number)|itinerary|https?://|@|\d{7,}", note, re.I):
-        raise SystemExit("Review potentially private text in destination notes.")
+        print(f"::warning::Withheld unreviewed note on line {number} from the Must See heading.")
+        note = ""
     if not any(place[0] == record[0] for place in places):
         places.append(record + [note])
 if len(places) == 1:

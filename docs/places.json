@@ -323,6 +323,19 @@
     "university area you can walk along with music, shops, and food."
   ],
   [
+    "Louis Armstrong Park",
+    0,
+    [
+      29.961435,
+      -90.06779
+    ],
+    "701 N Rampart St, New Orleans, LA",
+    "Enter under the arch across from the French Quarter to visit Congo Square and the park’s lagoons.",
+    "",
+    {},
+    ""
+  ],
+  [
     "Rebirth Brass Band at Tipitina’s",
     3,
     [
@@ -463,7 +476,7 @@
     ],
     "130 Roosevelt Way, New Orleans, LA 70112",
     "Walk through the Waldorf Wonderland lobby during the holiday season to see the lights, glass ornaments and garlands. The historic Sazerac Bar is inside the hotel.",
-    "https://www.therooseveltneworleans.com/",
+    "https://therooseveltneworleans.com/holidays-at-the-roosevelt-new-orleans-2026/",
     {
       "fallback": "Check lobby display dates"
     },
@@ -517,7 +530,7 @@
     "Cabaret, drag and variety shows in the Marigny.",
     "",
     {},
-    ""
+    "check calendar"
   ],
   [
     "B J's Lounge",
@@ -671,6 +684,45 @@
     "best view of the city (bar none)"
   ],
   [
+    "Rampart Treehouse",
+    2,
+    [
+      29.96118,
+      -90.0676
+    ],
+    "740 N Rampart St, New Orleans, LA",
+    "Cocktails and pizza across from Louis Armstrong Park.",
+    "",
+    {},
+    ""
+  ],
+  [
+    "Emporium Arcade Bar",
+    2,
+    [
+      29.96893,
+      -90.05573
+    ],
+    "2231 St Claude Ave, New Orleans, LA",
+    "Arcade games, pinball and drinks on St. Claude Avenue.",
+    "",
+    {},
+    ""
+  ],
+  [
+    "Vampire Apothecary",
+    2,
+    [
+      29.95844,
+      -90.06507
+    ],
+    "725 St Peter St, New Orleans, LA",
+    "A vampire-themed restaurant and bar in the French Quarter.",
+    "https://vampireapothecary.com/",
+    {},
+    ""
+  ],
+  [
     "Port Orleans Brewing Co.",
     2,
     [
@@ -806,6 +858,45 @@
       "label": "Oak Street"
     },
     "for the early riser. amazing vegan and GF options. the food is incredible for any palate. A NOLA staple."
+  ],
+  [
+    "Yummy House",
+    5,
+    [
+      30.0011,
+      -90.1725
+    ],
+    "3000 Cleary Ave, Metairie, LA",
+    "Chinese restaurant in Metairie serving dim sum.",
+    "",
+    {},
+    ""
+  ],
+  [
+    "Miss Shirley's Chinese Restaurant",
+    5,
+    [
+      29.92496,
+      -90.08495
+    ],
+    "3009 Magazine St, New Orleans, LA",
+    "Chinese cooking and handmade dumplings on Magazine Street.",
+    "https://www.missshirleyschineserestaurant.com/",
+    {},
+    "(Dim Sum) closed Tuesdays"
+  ],
+  [
+    "Panda King",
+    5,
+    [
+      29.8912,
+      -90.018
+    ],
+    "925 Behrman Hwy, Gretna, LA",
+    "A West Bank stop for dim sum at Hong Kong Market.",
+    "",
+    {},
+    "more Dim Sum, also closed Tues"
   ],
   [
     "MRB Bar & Kitchen",
@@ -994,6 +1085,19 @@
     "never been here"
   ],
   [
+    "N7",
+    5,
+    [
+      29.96859,
+      -90.0457
+    ],
+    "1117 Montegut St, New Orleans, LA",
+    "French cooking with Japanese influences in a tucked-away Bywater courtyard.",
+    "",
+    {},
+    ""
+  ],
+  [
     "The Spotted Cat Music Club",
     3,
     [
@@ -1081,5 +1185,140 @@
       "fallback": "Check showtimes"
     },
     "we’ll have to check for events"
+  ],
+  [
+    "Bamboula’s",
+    3,
+    [
+      29.962929,
+      -90.057857
+    ],
+    "514 Frenchmen St, New Orleans, LA",
+    "Live bands and dancing on Frenchmen Street.",
+    "https://www.wwoz.org/calendar/livewire-music",
+    {
+      "fallback": "Check showtimes"
+    },
+    ""
+  ],
+  [
+    "Snug Harbor",
+    3,
+    [
+      29.964135,
+      -90.057916
+    ],
+    "626 Frenchmen St, New Orleans, LA",
+    "A seated jazz room with a separate restaurant and bar.",
+    "https://www.wwoz.org/calendar/livewire-music",
+    {
+      "fallback": "Check showtimes"
+    },
+    ""
+  ],
+  [
+    "Café Negril",
+    3,
+    [
+      29.963756,
+      -90.057878
+    ],
+    "606 Frenchmen St, New Orleans, LA",
+    "A Frenchmen Street stop for blues, reggae and brass bands.",
+    "https://www.wwoz.org/calendar/livewire-music",
+    {
+      "fallback": "Check showtimes"
+    },
+    ""
+  ],
+  [
+    "d.b.a.",
+    3,
+    [
+      29.963939,
+      -90.057892
+    ],
+    "618 Frenchmen St, New Orleans, LA",
+    "Live local bands and a wide beer selection.",
+    "https://www.wwoz.org/calendar/livewire-music",
+    {
+      "fallback": "Check showtimes"
+    },
+    ""
+  ],
+  [
+    "30/90",
+    3,
+    [
+      29.963063,
+      -90.057809
+    ],
+    "520 Frenchmen St, New Orleans, LA",
+    "Live jazz and brass bands near the foot of Frenchmen Street.",
+    "https://www.wwoz.org/calendar/livewire-music",
+    {
+      "fallback": "Check showtimes"
+    },
+    ""
+  ],
+  [
+    "Orpheum Theater",
+    3,
+    [
+      29.954598,
+      -90.072681
+    ],
+    "129 Roosevelt Way, New Orleans, LA",
+    "Historic concert hall near Canal Street.",
+    "https://www.wwoz.org/calendar/livewire-music",
+    {
+      "fallback": "Check showtimes"
+    },
+    ""
+  ],
+  [
+    "House of Blues",
+    3,
+    [
+      29.953203,
+      -90.06608
+    ],
+    "225 Decatur St, New Orleans, LA",
+    "Concert venue in the French Quarter with a restaurant and courtyard.",
+    "https://www.wwoz.org/calendar/livewire-music",
+    {
+      "fallback": "Check showtimes"
+    },
+    ""
+  ],
+  [
+    "Apple Barrel",
+    3,
+    [
+      29.96381,
+      -90.057658
+    ],
+    "609 Frenchmen St, New Orleans, LA",
+    "A small corner bar with close-up live sets.",
+    "https://www.wwoz.org/calendar/livewire-music",
+    {
+      "fallback": "Check showtimes"
+    },
+    ""
+  ],
+  [
+    "Chickie Wah Wah",
+    3,
+    [
+      29.966752,
+      -90.089587
+    ],
+    "2828 Canal St, New Orleans, LA",
+    "An intimate listening room in Mid-City.",
+    "https://www.wwoz.org/calendar/livewire-music",
+    {
+      "fallback": "Check showtimes"
+    },
+    ""
   ]
 ]
